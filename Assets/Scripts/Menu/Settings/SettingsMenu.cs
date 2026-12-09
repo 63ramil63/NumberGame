@@ -54,6 +54,7 @@ public class SettingsMenu : MonoBehaviour
 
     private IEnumerator Animate(float targetX, float targetAlpha)
     {
+        FrameRateSetup.SetFastFrameRate();
         float startX = panel.anchoredPosition.x;
         float startAlpha = dimmer.alpha;
         float time = 0f;
@@ -73,5 +74,6 @@ public class SettingsMenu : MonoBehaviour
         panel.anchoredPosition = new Vector2(targetX, 0f);
         dimmer.alpha = targetAlpha;
         animation = null;
+        FrameRateSetup.SetBaseFrameRate();
     }
 }
