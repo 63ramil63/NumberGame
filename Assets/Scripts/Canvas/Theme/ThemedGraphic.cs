@@ -5,12 +5,14 @@ using UnityEngine.UI;
 public class ThemedGraphic : MonoBehaviour
 {
     [SerializeField] private ColorRole role = ColorRole.Text;
+    private float a = 100f;
 
     private Graphic graphic;
 
     private void Awake()
     {
         graphic = GetComponent<Graphic>();
+        a = graphic.color.a;
     }
 
     private void OnEnable()
@@ -26,6 +28,8 @@ public class ThemedGraphic : MonoBehaviour
 
     private void Apply(int theme)
     {
-        graphic.color = ThemeColors.Get(theme, role);
+        Color color = ThemeColors.Get(theme, role);
+        color.a = a;
+        graphic.color = color;
     }
 }

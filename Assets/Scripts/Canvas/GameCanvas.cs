@@ -44,7 +44,7 @@ public class GameCanvas : MonoBehaviour
 
     private void Start()
     {
-        float time = SaveStorage.GetBest(GameInfo.CountOfNumbers);
+        float time = SaveStorage.GetBest(GameInfo.CountOfNumbers, GameInfo.Range);
         if (time < 0)
         {
             bestTimeText.SetText("Best Time\n--:--");

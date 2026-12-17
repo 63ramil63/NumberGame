@@ -3,7 +3,7 @@ using UnityEngine;
 public class Randomizer
 {
     private const int MaxAttempts = 100;
-    public static WinConditionDTO GetWinConditionDTO(int countOfNumbers)
+    public static WinConditionDTO GetWinConditionDTO(int countOfNumbers, Vector2Int range)
     {
         int[] firstArray = new int[countOfNumbers];
         int[] secondArray = new int[countOfNumbers];
@@ -11,8 +11,8 @@ public class Randomizer
 
         for (int i = 0; i < countOfNumbers; i++)
         {
-            firstArray[i] = Random.Range(0, 10);
-            secondArray[i] = Random.Range(0, 10);
+            firstArray[i] = Random.Range(range.x, range.y);
+            secondArray[i] = Random.Range(range.x, range.y);
             result += firstArray[i] * secondArray[i];
         }
 

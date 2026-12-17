@@ -49,7 +49,7 @@ public class SecondRowButton : GameButton
         GameCanvas.Instance.SlashSign.SetText("");
         GameCanvas.Instance.RetryButton.gameObject.SetActive(true);
 
-        if (SaveStorage.TrySetBest(GameInfo.CountOfNumbers, GameTimer.Instance.Elapsed))
+        if (SaveStorage.TrySetBest(GameInfo.CountOfNumbers, GameInfo.Range, GameTimer.Instance.Elapsed))
         {
             // todo win animation
         }

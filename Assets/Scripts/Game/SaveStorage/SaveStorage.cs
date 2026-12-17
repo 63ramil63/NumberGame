@@ -5,7 +5,7 @@ public static class SaveStorage
 {
     private static readonly int[] levels = { 3, 4, 5 };
 
-    public static string RecordKey(int count) => $"best_time_{count}";
+    public static string RecordKey(int count, Vector2Int level) => $"best_time_{count}_{level.x}_{level.y}";
     private const string ThemeKey = "theme";
     private const string ShowRecordsKey = "show_records";
 
@@ -13,25 +13,35 @@ public static class SaveStorage
     public static event Action<int> OnShowRecordChanged;
     public static event Action OnResetRecordChanged;
 
-    public static float GetBest(int countOfNumbers)
+    public static float GetBest(int countOfNumbers, Vector2Int level)
     {
-        float time = PlayerPrefs.GetFloat(RecordKey(countOfNumbers), -1f);
+        float time = PlayerPrefs.GetFloat(RecordKey(countOfNumbers, level), -1f);
         return time;
     }
 
-    public static bool TrySetBest(int countOfNumbers, float time)
+    public static bool TrySetBest(int countOfNumbers, Vector2Int level, float time)
     {
-        float best = PlayerPrefs.GetFloat(RecordKey(countOfNumbers), -1f);
+        float best = PlayerPrefs.GetFloat(RecordKey(countOfNumbers, level), -1f);
         if (best >= 0f && time >= best) return false;
 
-        PlayerPrefs.SetFloat(RecordKey(countOfNumbers), time);
+        PlayerPrefs.SetFloat(RecordKey(countOfNumbers, level), time);
         PlayerPrefs.Save();
         return true;
     }
 
     public static void ResetRecords()
     {
-        foreach (int count in levels) PlayerPrefs.DeleteKey(RecordKey(count));
+        var config = DifficultyConfig.Instance;
+        if (config == null) return;
+
+        foreach (int count in config.numberCounts)
+        {
+            foreach (var diff in config.difficulties)
+            {
+                PlayerPrefs.DeleteKey(RecordKey(count, diff.range));
+            }
+        }
+
         PlayerPrefs.Save();
         OnResetRecordChanged?.Invoke();
     }

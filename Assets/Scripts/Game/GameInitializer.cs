@@ -20,7 +20,7 @@ public class GameInitializer : MonoBehaviour
 
     private void Start()
     {
-        winConditionDTO = Randomizer.GetWinConditionDTO(GameInfo.CountOfNumbers);
+        winConditionDTO = Randomizer.GetWinConditionDTO(GameInfo.CountOfNumbers, GameInfo.Range);
         InitializeGameObjects(GameInfo.CountOfNumbers);
 
         SetEndResultText();
